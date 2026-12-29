@@ -1,0 +1,14 @@
+{
+  // กำหนดให้ใส่ Semicolon (;) ท้ายคำสั่ง
+  "semi": true,
+  // กำหนดให้ใช้ Double Quote (") แทน Single Quote (')
+  "singleQuote": false,
+  // ใส่ Comma ท้ายรายการในทุกตำแหน่งที่ JavaScript รองรับ
+  // เช่น Object, Array และ Function Parameters
+  "trailingComma": "all",
+  // กำหนดความยาวบรรทัดเป้าหมายที่ 100 ตัวอักษร
+  // หากโค้ดยาวเกินไป Prettier จะพยายามจัดบรรทัดใหม่
+  "printWidth": 100,
+  // เพิ่ม Plugin สำหรับจัดเรียงลำดับ Tailwind CSS Classes อัตโนมัติ
+  "plugins": ["prettier-plugin-tailwindcss"],
+}

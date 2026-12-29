@@ -1,0 +1,14 @@
+{
+  // จัดรูปแบบโค้ดอัตโนมัติทุกครั้งที่กด Save (Ctrl + S)
+  "editor.formatOnSave": true,
+  // กำหนดให้ Prettier เป็นเครื่องมือหลักในการ Format โค้ด
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  // เรียกใช้ Code Actions ของ ESLint เมื่อบันทึกไฟล์
+  "editor.codeActionsOnSave": {
+    // แก้ไขปัญหาที่ ESLint สามารถแก้ไขให้อัตโนมัติได้
+    // explicit หมายถึงทำเมื่อผู้ใช้สั่ง Save โดยตรง
+    "source.fixAll.eslint": "explicit"
+  },
+  // กำหนดตำแหน่ง TypeScript SDK จากโปรเจกต์ปัจจุบัน
+  "js/ts.tsdk.path": "node_modules/typescript/lib"
+}

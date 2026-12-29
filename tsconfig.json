@@ -13,6 +13,9 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "incremental": true,
+    "noUncheckedIndexedAccess": true, // บังคับให้ TypeScript คำนึงถึงความเป็นไปได้ที่การเข้าถึง Array หรือ Object ด้วย Index อาจได้ค่า undefined
+    "noImplicitOverride": true, // บังคับให้ใช้ Keyword override เมื่อ Class ลูกเขียนทับ Method หรือ Property ที่สืบทอดมาจาก Class แม่
+    "noFallthroughCasesInSwitch": true, // ป้องกันการลืม break, return หรือการจบ Case ใน switch
     "plugins": [
       {
         "name": "next"
