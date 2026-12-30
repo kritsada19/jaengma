@@ -1,0 +1,55 @@
+name: jaengma
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: jaengma
+      POSTGRES_PASSWORD: jaengma_dev_only
+      POSTGRES_DB: jaengma
+
+    ports:
+      - "127.0.0.1:2233:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+      # จะรันเฉพาะตอน volume ยังว่าง
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jaengma -d jaengma"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:8-alpine
+    command:
+      [
+        "redis-server",
+        "--appendonly",
+        "yes",
+        "--maxmemory-policy",
+        "noeviction",
+      ]
+    ports:
+      - "127.0.0.1:6767:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  mailpit:
+    # dev-only tool ไม่ขึ้น production — แต่ควร pin เป็น tag จริงจาก Docker Hub
+    image: axllent/mailpit:v1.35
+    ports:
+      - "127.0.0.1:1025:1025" # SMTP (แอปส่งเข้ามาทางนี้)
+      - "127.0.0.1:8025:8025" # Web UI (คุณเปิดดูอีเมลทางนี้)
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  redisdata:
