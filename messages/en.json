@@ -1,0 +1,14 @@
+{
+  "Metadata": {
+    "title": "JaengMa",
+    "description": "Helpdesk ticketing for every organization"
+  },
+  "HomePage": {
+    "title": "JaengMa",
+    "tagline": "Helpdesk ticketing for every organization",
+    "today": "Today: {date}"
+  },
+  "LocaleSwitcher": {
+    "label": "Choose language"
+  }
+}
