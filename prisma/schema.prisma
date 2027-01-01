@@ -1,0 +1,66 @@
+generator client {
+    provider = "prisma-client"
+    output   = "../src/generated/prisma"
+}
+
+datasource db {
+    provider = "postgresql"
+}
+
+enum MembershipRole {
+    OWNER
+    AGENT
+    CUSTOMER
+
+    @@map("membership_role")
+}
+
+enum MembershipSource {
+    INVITE
+    SELF_SIGNUP
+
+    @@map("membership_source")
+}
+
+model User {
+    id            String   @id @default(uuid(7)) @db.Uuid
+    email         String   @unique
+    name          String
+    emailVerified Boolean  @default(false) @map("email_verified")
+    image         String?
+    createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+    updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+    memberships Membership[]
+
+    @@map("users")
+}
+
+model Organization {
+    id        String   @id @default(uuid(7)) @db.Uuid
+    name      String
+    slug      String   @unique
+    createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+    updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+    memberships Membership[]
+
+    @@map("organizations")
+}
+
+model Membership {
+    id             String           @id @default(uuid(7)) @db.Uuid
+    userId         String           @map("user_id") @db.Uuid
+    organizationId String           @map("organization_id") @db.Uuid
+    role           MembershipRole
+    source         MembershipSource
+    createdAt      DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+    updatedAt      DateTime         @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+    user         User         @relation(fields: [userId], references: [id], onDelete: Restrict)
+    organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+
+    @@unique([userId, organizationId])
+    @@index([organizationId, role])
+    @@map("memberships")
+}
